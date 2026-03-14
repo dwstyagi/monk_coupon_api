@@ -1,10 +1,12 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  namespace :api do
+    namespace :v1 do
+      resources :coupons, only: [ :index, :show, :create, :update, :destroy ]
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+      post "applicable-coupons", to: "coupons#applicable"
+      post "apply-coupon/:id",   to: "coupons#apply", as: :apply_coupon
+    end
+  end
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  get "/health", to: proc { [ 200, {}, [ { status: "ok" }.to_json ] ] }
 end
